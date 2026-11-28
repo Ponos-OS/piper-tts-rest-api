@@ -16,6 +16,7 @@ linters:
     - errorlint
     - exhaustive
     - funlen
+    - gochecknoglobals
     - goconst
     - gocognit
     - gocritic
@@ -152,6 +153,7 @@ linters:
             - go.opentelemetry.io
             - github.com/stretchr/testify
             - github.com/testcontainers/testcontainers-go
+            - go.uber.org/goleak
     dupl:
       threshold: 150
     errchkjson:

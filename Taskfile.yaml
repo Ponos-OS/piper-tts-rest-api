@@ -26,6 +26,33 @@ tasks:
   test:integration:
     desc: Runs integration tests (need Docker)
     cmd: go test -tags integration -p 1 ./...
+  test:race:
+    desc: Run tests with the race detector (detecting stuff like concurrent appends to a shared slice without a mutex)
+    cmd: go test -race ./...
+  test:detect:leaks:
+    desc: Run each test on its own to find the one that leaks a goroutine
+    silent: true
+    cmd: |
+      tmp=$(mktemp -d)
+      trap 'rm -rf "$tmp"' EXIT
+      status=0
+      dirs=$(go list -f '{{"{{.Dir}}"}}' ./...)
+      for dir in $dirs; do
+        rm -f "$tmp/pkg.test"
+        if ! out=$(go test -c -o "$tmp/pkg.test" "$dir" 2>&1); then
+          echo "$out"
+          status=1
+          continue
+        fi
+        [ -f "$tmp/pkg.test" ] || continue
+        for name in $(cd "$dir" && "$tmp/pkg.test" -test.list . | grep -E '^(Test|Example|Fuzz)'); do
+          if ! (cd "$dir" && "$tmp/pkg.test" -test.run "^$name\$" -test.timeout=1m >/dev/null 2>&1); then
+            echo "FAIL ${dir#"$PWD"/} $name"
+            status=1
+          fi
+        done
+      done
+      exit $status
   lint:check:
     desc: Check formatting and lint without changing files
     cmd: go tool -modfile=tools/go.mod golangci-lint run
