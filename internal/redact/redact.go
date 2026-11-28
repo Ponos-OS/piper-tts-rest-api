@@ -9,48 +9,23 @@ import (
 // Value replaces a secret.
 const Value = "[REDACTED]"
 
-// sensitiveNames are the header and query parameter names whose values are secret.
-var sensitiveNames = map[string]struct{}{
-	"apikey":               {},
-	"api-key":              {},
-	"assertion":            {},
-	"access-token":         {},
-	"authorization":        {},
-	"awsaccesskeyid":       {},
-	"cookie":               {},
-	"client-secret":        {},
-	"passwd":               {},
-	"password":             {},
-	"proxy-authorization":  {},
-	"x-api-key":            {},
-	"x-auth-token":         {},
-	"x-access-token":       {},
-	"x-csrf-token":         {},
-	"x-xsrf-token":         {},
-	"x-amz-signature":      {},
-	"x-amz-credential":     {},
-	"x-amz-security-token": {},
-	"x-goog-signature":     {},
-	"x-goog-credential":    {},
-	"token":                {},
-	"id-token":             {},
-	"refresh-token":        {},
-	"jwt":                  {},
-	"secret":               {},
-	"session":              {},
-	"session-id":           {},
-	"sessionid":            {},
-	"signature":            {},
-	"set-cookie":           {},
-	"sig":                  {},
-}
-
-// IsSensitive reports whether a header or query parameter name is on the list.
+// IsSensitive reports whether a header or query parameter name holds a secret.
 // The name is case-insensitive, and "_" and "-" are the same.
 func IsSensitive(name string) bool {
-	_, found := sensitiveNames[strings.ReplaceAll(strings.ToLower(name), "_", "-")]
-
-	return found
+	switch strings.ReplaceAll(strings.ToLower(name), "_", "-") {
+	case "apikey", "api-key", "x-api-key",
+		"authorization", "proxy-authorization",
+		"access-token", "id-token", "refresh-token", "token", "jwt",
+		"x-auth-token", "x-access-token", "x-csrf-token", "x-xsrf-token",
+		"cookie", "set-cookie", "session", "session-id", "sessionid",
+		"passwd", "password", "secret", "client-secret", "assertion",
+		"signature", "sig", "awsaccesskeyid",
+		"x-amz-signature", "x-amz-credential", "x-amz-security-token",
+		"x-goog-signature", "x-goog-credential":
+		return true
+	default:
+		return false
+	}
 }
 
 // Query returns a raw query string with the values of secret parameters replaced.

@@ -23,7 +23,9 @@ const (
 	keyJobID  = "jobId"
 )
 
-var fixedTime = time.Date(2026, time.March, 8, 0, 17, 21, 123_000_000, time.UTC)
+func fixedTime() time.Time {
+	return time.Date(2026, time.March, 8, 0, 17, 21, 123_000_000, time.UTC)
+}
 
 func newLogger(mode, level string) (*slog.Logger, *bytes.Buffer) {
 	out := &bytes.Buffer{}
@@ -34,7 +36,7 @@ func newLogger(mode, level string) (*slog.Logger, *bytes.Buffer) {
 func emit(t *testing.T, l *slog.Logger, level slog.Level, msg string, attrs ...slog.Attr) {
 	t.Helper()
 
-	r := slog.NewRecord(fixedTime, level, msg, 0)
+	r := slog.NewRecord(fixedTime(), level, msg, 0)
 	r.AddAttrs(attrs...)
 	require.NoError(t, l.Handler().Handle(t.Context(), r))
 }
@@ -179,7 +181,7 @@ func TestNew_AddsTheTraceContextOfASpan(t *testing.T) {
 		t.Run(mode, func(t *testing.T) {
 			l, out := newLogger(mode, "info")
 
-			r := slog.NewRecord(fixedTime, slog.LevelInfo, "msg", 0)
+			r := slog.NewRecord(fixedTime(), slog.LevelInfo, "msg", 0)
 			require.NoError(t, l.Handler().Handle(spanContext(t), r))
 
 			assert.Contains(t, out.String(), `"trace_id":"4bf92f3577b34da6a3ce929d0e0e4736"`)
