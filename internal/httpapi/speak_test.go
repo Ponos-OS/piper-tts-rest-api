@@ -108,7 +108,7 @@ func completedLogs(t *testing.T, logs *syncBuffer, n int) []completedLog {
 	var found []completedLog
 	require.Eventually(t, func() bool {
 		found = nil
-		for _, raw := range strings.Split(strings.TrimSpace(logs.String()), "\n") {
+		for raw := range strings.SplitSeq(strings.TrimSpace(logs.String()), "\n") {
 			var line completedLog
 			if json.Unmarshal([]byte(raw), &line) == nil && strings.HasPrefix(line.Message, "Completed") {
 				found = append(found, line)

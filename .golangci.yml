@@ -24,6 +24,7 @@ linters:
     - intrange
     - misspell
     - mnd
+    - modernize
     - nakedret
     - nestif
     - nilerr
@@ -52,9 +53,67 @@ linters:
     ineffassign:
       check-escaping-errors: false
     staticcheck:
-      checks: ["all", "-ST1000", "-ST1003", "-ST1016", "-ST1020", "-ST1021", "-ST1022"]
-      dot-import-whitelist: ["github.com/mmcloughlin/avo/build", "github.com/mmcloughlin/avo/operand", "github.com/mmcloughlin/avo/reg"]
-      initialisms: ["ACL", "API", "ASCII", "CPU", "CSS", "DNS", "EOF", "GUID", "HTML", "HTTP", "HTTPS", "ID", "IP", "JSON", "QPS", "RAM", "RPC", "SLA", "SMTP", "SQL", "SSH", "TCP", "TLS", "TTL", "UDP", "UI", "GID", "UID", "UUID", "URI", "URL", "UTF8", "VM", "XML", "XMPP", "XSRF", "XSS", "SIP", "RTP", "AMQP", "DB", "TS"]
+      checks:
+        [
+          "all",
+          "-ST1000",
+          "-ST1003",
+          "-ST1016",
+          "-ST1020",
+          "-ST1021",
+          "-ST1022",
+        ]
+      dot-import-whitelist:
+        [
+          "github.com/mmcloughlin/avo/build",
+          "github.com/mmcloughlin/avo/operand",
+          "github.com/mmcloughlin/avo/reg",
+        ]
+      initialisms:
+        [
+          "ACL",
+          "API",
+          "ASCII",
+          "CPU",
+          "CSS",
+          "DNS",
+          "EOF",
+          "GUID",
+          "HTML",
+          "HTTP",
+          "HTTPS",
+          "ID",
+          "IP",
+          "JSON",
+          "QPS",
+          "RAM",
+          "RPC",
+          "SLA",
+          "SMTP",
+          "SQL",
+          "SSH",
+          "TCP",
+          "TLS",
+          "TTL",
+          "UDP",
+          "UI",
+          "GID",
+          "UID",
+          "UUID",
+          "URI",
+          "URL",
+          "UTF8",
+          "VM",
+          "XML",
+          "XMPP",
+          "XSRF",
+          "XSS",
+          "SIP",
+          "RTP",
+          "AMQP",
+          "DB",
+          "TS",
+        ]
       http-status-code-whitelist: ["200", "400", "404", "500"]
     unused:
       field-writes-are-uses: true
@@ -244,10 +303,10 @@ linters:
       suite-extra-assert-call:
         mode: remove
     thelper:
-      test: {first: true, name: true, begin: true}
-      benchmark: {first: true, name: true, begin: true}
-      tb: {first: true, name: true, begin: true}
-      fuzz: {first: true, name: true, begin: true}
+      test: { first: true, name: true, begin: true }
+      benchmark: { first: true, name: true, begin: true }
+      tb: { first: true, name: true, begin: true }
+      fuzz: { first: true, name: true, begin: true }
     unconvert:
       fast-math: false
       safe: false

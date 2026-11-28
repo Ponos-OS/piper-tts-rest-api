@@ -4,6 +4,7 @@ import (
 	"errors"
 	"fmt"
 	"net/url"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -58,10 +59,8 @@ func (l *loader) name(name, fallback string) string {
 
 func (l *loader) oneOf(name, fallback string, allowed ...string) string {
 	v := l.str(name, fallback)
-	for _, a := range allowed {
-		if v == a {
-			return v
-		}
+	if slices.Contains(allowed, v) {
+		return v
 	}
 	l.fail(name, fmt.Errorf("%w: %s", errNotOneOf, strings.Join(allowed, ", ")))
 
